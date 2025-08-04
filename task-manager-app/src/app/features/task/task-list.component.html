@@ -1,0 +1,15 @@
+<div class="task-list-container">
+  <h1>Lista de Tareas</h1>
+  <div *ngIf="tasks.length > 0; else loadingOrEmpty">
+    <mat-card *ngFor="let task of tasks" class="task-card">
+      <mat-card-title>{{ task.title }}</mat-card-title>
+      <mat-card-content>
+        <p>{{ task.description }}</p>
+        <p><strong>Fecha de vencimiento:</strong> {{ task.dueDate | date:'shortDate' }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <ng-template #loadingOrEmpty>
+    <p>No se encontraron tareas.</p>
+  </ng-template>
+</div>
